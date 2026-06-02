@@ -1,0 +1,313 @@
+/* ============================================================
+   MISTOU — Design tokens
+   Tapis rafraîchissant pour chiens & chats · DTC pet premium
+   Chaleur de l'affection × fraîcheur du soulagement
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=Hanken+Grotesk:ital,wght@0,300..800;1,400..600&display=swap');
+
+:root {
+  /* ---- Couleur : crèmes chauds (jamais de blanc clinique) ---- */
+  --cream:        #FBF5EC;   /* fond principal */
+  --cream-deep:   #F6EEE1;   /* sections alternées */
+  --cream-warm:   #F1E4D2;   /* cartes chaudes / wash */
+  --paper:        #FFFCF6;   /* surface carte la plus claire */
+  --sand:         #EADBC6;   /* bordures douces, séparateurs */
+
+  /* ---- Terracotta / abricot : la couleur « amour » (CTA, accents) ---- */
+  --terra-50:   #FBE9DC;
+  --terra-100:  #F6D4BC;
+  --terra-300:  #E89B6C;     /* abricot tendre */
+  --terra-500:  #DD8454;
+  --terra-600:  #D9794B;     /* terracotta CTA */
+  --terra-700:  #C0623A;     /* hover / pressé */
+  --terra-800:  #A1502F;
+
+  /* ---- Sauge / eucalyptus : nature & sain, apaisant (secondaire) ---- */
+  --sage-100:  #E3ECE6;
+  --sage-200:  #C8DBD0;
+  --sage-300:  #A7C4B5;
+  --sage-500:  #7FA593;
+  --sage-700:  #5E8473;
+
+  /* ---- Bleu d'eau / menthe : la note « fraîcheur » (ponctue seulement) ---- */
+  --fresh-100: #DCEEF1;
+  --fresh-200: #BEDFE5;
+  --fresh-300: #9FCBD4;
+  --fresh-500: #6FAEBC;
+  --fresh-700: #4E8A98;
+
+  /* ---- Encre : brun espresso doux (texte & titres) ---- */
+  --ink:        #3A322B;     /* texte courant / titres */
+  --ink-soft:   #6B5F53;     /* secondaire */
+  --ink-faint:  #978876;     /* tertiaire, légendes */
+  --ink-line:   rgba(58, 50, 43, 0.12);
+  --ink-line-2: rgba(58, 50, 43, 0.20);
+
+  /* ---- Signal : rouge réservé aux erreurs ---- */
+  --error:      #C0492F;
+  --error-bg:   #F7E2DA;
+
+  /* ---- Étoiles / preuve ---- */
+  --star:       #E8A33D;
+
+  /* ---- Typographie ---- */
+  --font-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --font-body:    'Hanken Grotesk', system-ui, -apple-system, sans-serif;
+
+  /* échelle fluide (mobile-first) */
+  --t-eyebrow: 0.72rem;
+  --t-sm:      0.875rem;
+  --t-base:    1.0625rem;
+  --t-lg:      clamp(1.125rem, 1rem + 0.6vw, 1.3rem);
+  --t-h3:      clamp(1.35rem, 1.1rem + 1.4vw, 1.75rem);
+  --t-h2:      clamp(2rem, 1.4rem + 3vw, 3.1rem);
+  --t-h1:      clamp(2.6rem, 1.7rem + 4.6vw, 4.6rem);
+
+  /* graisse douce Fraunces */
+  --soft-serif: "SOFT" 45, "opsz" 60, "WONK" 0;
+
+  /* ---- Espacement ---- */
+  --sp-1: 0.25rem;  --sp-2: 0.5rem;   --sp-3: 0.75rem;  --sp-4: 1rem;
+  --sp-5: 1.5rem;   --sp-6: 2rem;     --sp-8: 3rem;     --sp-10: 4rem;
+  --sp-12: 5rem;    --sp-16: 7rem;    --sp-20: 9rem;
+
+  /* ---- Rayons : généreux, tendres ---- */
+  --r-sm:   12px;
+  --r-md:   20px;
+  --r-lg:   30px;
+  --r-xl:   42px;
+  --r-pill: 999px;
+
+  /* ---- Ombres : chaudes et douces (jamais de noir générique) ---- */
+  --shadow-sm:   0 2px 8px -2px rgba(80, 56, 36, 0.12);
+  --shadow-md:   0 14px 32px -16px rgba(80, 56, 36, 0.28);
+  --shadow-lg:   0 28px 60px -24px rgba(80, 56, 36, 0.32);
+  --shadow-cta:  0 12px 24px -8px rgba(192, 98, 58, 0.45);
+  --shadow-cta-h:0 18px 34px -10px rgba(192, 98, 58, 0.55);
+  --shadow-inset:inset 0 2px 5px rgba(120, 70, 40, 0.25);
+
+  --ease: cubic-bezier(0.33, 0.8, 0.4, 1);
+
+  --maxw: 1200px;
+}
+
+/* ============================================================
+   Reset & base
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--t-base);
+  line-height: 1.62;
+  color: var(--ink);
+  background: var(--cream);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img, svg, image-slot { display: block; max-width: 100%; }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-variation-settings: var(--soft-serif);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+p { text-wrap: pretty; }
+
+a { color: inherit; text-decoration: none; }
+
+button { font-family: inherit; cursor: pointer; }
+
+::selection { background: var(--terra-100); color: var(--ink); }
+
+:focus-visible {
+  outline: 3px solid var(--sage-500);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ============================================================
+   Type helpers
+   ============================================================ */
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: var(--t-eyebrow);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--terra-600);
+}
+.eyebrow.sage  { color: var(--sage-700); }
+.eyebrow.fresh { color: var(--fresh-700); }
+
+.display { font-size: var(--t-h1); }
+.h2      { font-size: var(--t-h2); }
+.h3      { font-size: var(--t-h3); font-weight: 600; }
+.lead    { font-size: var(--t-lg); color: var(--ink-soft); line-height: 1.55; }
+.muted   { color: var(--ink-soft); }
+.serif-italic { font-style: italic; font-family: var(--font-display); }
+
+/* trait souligné « à la main » — accent manuscrit ponctuel */
+.hand-underline { position: relative; white-space: nowrap; color: var(--terra-600); }
+.hand-underline svg {
+  position: absolute; left: -2%; bottom: -0.42em; width: 104%; height: 0.5em;
+  overflow: visible; pointer-events: none;
+}
+.hand-underline svg path {
+  fill: none; stroke: var(--terra-300); stroke-width: 5;
+  stroke-linecap: round;
+}
+
+/* ============================================================
+   Boutons
+   ============================================================ */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: var(--sp-2);
+  font-family: var(--font-body);
+  font-weight: 700; font-size: 1rem;
+  letter-spacing: 0.005em;
+  border: none; border-radius: var(--r-pill);
+  padding: 1rem 1.75rem;
+  min-height: 54px;
+  transition: transform 0.18s var(--ease), box-shadow 0.22s var(--ease), background 0.22s var(--ease);
+  text-align: center;
+}
+.btn:active { transform: translateY(1px) scale(0.995); }
+
+.btn-primary {
+  color: #fff;
+  background: linear-gradient(180deg, var(--terra-500), var(--terra-600));
+  box-shadow: var(--shadow-cta);
+}
+.btn-primary:hover { background: linear-gradient(180deg, var(--terra-500), var(--terra-700)); box-shadow: var(--shadow-cta-h); transform: translateY(-2px); }
+.btn-primary:active { box-shadow: var(--shadow-inset); }
+
+.btn-secondary {
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1.5px var(--ink-line-2), var(--shadow-sm);
+}
+.btn-secondary:hover { background: var(--cream-warm); transform: translateY(-2px); box-shadow: inset 0 0 0 1.5px var(--ink-line-2), var(--shadow-md); }
+
+.btn-ghost {
+  color: var(--ink); background: transparent; box-shadow: inset 0 0 0 1.5px var(--ink-line);
+  min-height: 46px; padding: 0.65rem 1.2rem;
+}
+.btn-ghost:hover { background: var(--cream-warm); }
+
+.btn-lg { font-size: 1.0625rem; padding: 1.15rem 2.1rem; min-height: 60px; }
+.btn-block { display: flex; width: 100%; }
+.btn:disabled { opacity: 0.45; box-shadow: none; cursor: not-allowed; transform: none; }
+
+/* ============================================================
+   Cartes & surfaces
+   ============================================================ */
+.card {
+  background: var(--paper);
+  border: 1px solid var(--ink-line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-md);
+}
+.card-warm { background: var(--cream-warm); border-color: transparent; }
+.card-sage { background: var(--sage-100); border-color: transparent; }
+.card-fresh{ background: var(--fresh-100); border-color: transparent; }
+
+/* puces / chips */
+.chip {
+  display: inline-flex; align-items: center; gap: 0.45em;
+  font-size: var(--t-sm); font-weight: 600;
+  padding: 0.4em 0.85em; border-radius: var(--r-pill);
+  background: var(--paper); color: var(--ink-soft);
+  box-shadow: inset 0 0 0 1px var(--ink-line);
+}
+.chip.sage  { background: var(--sage-100);  color: var(--sage-700);  box-shadow: none; }
+.chip.fresh { background: var(--fresh-100); color: var(--fresh-700); box-shadow: none; }
+.chip.terra { background: var(--terra-50);  color: var(--terra-700); box-shadow: none; }
+
+/* ============================================================
+   Champs de formulaire
+   ============================================================ */
+.field {
+  width: 100%;
+  font-family: var(--font-body); font-size: 1rem; color: var(--ink);
+  background: var(--paper);
+  border: 1.5px solid var(--ink-line-2);
+  border-radius: var(--r-sm);
+  padding: 0.85rem 1rem; min-height: 50px;
+  transition: border-color 0.18s var(--ease), box-shadow 0.18s var(--ease);
+}
+.field::placeholder { color: var(--ink-faint); }
+.field:focus { outline: none; border-color: var(--terra-500); box-shadow: 0 0 0 4px var(--terra-50); }
+.field.is-error { border-color: var(--error); background: var(--error-bg); }
+.field-label { display: block; font-size: var(--t-sm); font-weight: 600; color: var(--ink-soft); margin-bottom: 0.4rem; }
+.field-error { color: var(--error); font-size: var(--t-sm); margin-top: 0.35rem; }
+
+/* ============================================================
+   Layout helpers
+   ============================================================ */
+.wrap { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: clamp(1.25rem, 5vw, 3rem); }
+.section { padding-block: clamp(3.5rem, 8vw, 7rem); }
+.stack-sm > * + * { margin-top: var(--sp-3); }
+.stack    > * + * { margin-top: var(--sp-5); }
+.center   { text-align: center; }
+
+/* séparateur orné */
+.ornament { display: flex; align-items: center; justify-content: center; gap: 1rem; color: var(--sage-500); }
+.ornament::before, .ornament::after {
+  content: ""; height: 1px; width: clamp(40px, 12vw, 110px);
+  background: linear-gradient(90deg, transparent, var(--ink-line-2), transparent);
+}
+
+/* étoiles */
+.stars { display: inline-flex; gap: 2px; color: var(--star); }
+
+/* fraîcheur halo (note bleu d'eau, discret) */
+.fresh-halo { position: relative; }
+.fresh-halo::before {
+  content: ""; position: absolute; inset: -18% -10%;
+  background: radial-gradient(closest-side, rgba(159,203,212,0.35), transparent 72%);
+  z-index: -1; pointer-events: none;
+}
+
+/* Placeholder photo (en attente des vraies images) : fond chaud, jamais blanc */
+.ph {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background:
+    repeating-linear-gradient(135deg, rgba(58,50,43,0.025) 0 1px, transparent 1px 11px),
+    var(--cream-warm);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  color: var(--ink-faint);
+}
+.ph-cap {
+  font-size: 0.72rem;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  padding: 1rem 1.2rem;
+  max-width: 92%;
+}
+
+/* reveal au scroll */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}

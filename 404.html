@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Page introuvable — Mistou</title>
+<meta name="robots" content="noindex, follow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  .nf { min-height: 80vh; display: grid; place-items: center; text-align: center; padding: 2rem; }
+  .nf .drop { width: 56px; height: 70px; margin: 0 auto 1.5rem; }
+  .nf h1 { font-size: clamp(2.2rem, 1.5rem + 3vw, 3.4rem); margin-bottom: 0.8rem; }
+  .nf p { color: var(--ink-soft); font-size: var(--t-lg); max-width: 40ch; margin: 0 auto 2rem; }
+</style>
+</head>
+<body>
+  <main class="nf">
+    <div>
+      <svg class="drop" viewBox="0 0 26 32" aria-hidden="true">
+        <defs><linearGradient id="d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E89B6C"/><stop offset=".55" stop-color="#D9794B"/><stop offset="1" stop-color="#6FAEBC"/></linearGradient></defs>
+        <path d="M13 1.5C13 1.5 3 13 3 20.5a10 10 0 0 0 20 0C23 13 13 1.5 13 1.5Z" fill="url(#d)"/>
+      </svg>
+      <h1>Cette page a filé au frais.</h1>
+      <p>La page que tu cherches n'existe pas (ou plus). Retrouvons le tapis de ton animal.</p>
+      <a href="/" class="btn btn-primary btn-lg">Revenir à l'accueil</a>
+    </div>
+  </main>
+</body>
+</html>

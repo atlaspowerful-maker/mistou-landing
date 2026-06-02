@@ -1,0 +1,14 @@
+{
+  "name": "Mistou — Tapis rafraîchissant pour chien et chat",
+  "short_name": "Mistou",
+  "description": "Le tapis rafraîchissant qui reste frais des heures, sans eau ni électricité.",
+  "lang": "fr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FBF5EC",
+  "theme_color": "#D9794B",
+  "icons": [
+    { "src": "favicon.svg", "type": "image/svg+xml", "sizes": "any", "purpose": "any" }
+  ]
+}

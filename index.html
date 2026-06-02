@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ============ SEO ============ -->
+<title>Mistou — Tapis rafraîchissant pour chien et chat | Fraîcheur qui dure</title>
+<meta name="description" content="Mistou, le tapis rafraîchissant pour chiens et chats qui reste frais des heures — sans eau, sans prise, sans congélateur. 99 % végétal, sans danger même léché. Note 4,8/5, plus de 1 200 avis. Disponible sur Amazon.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#D9794B">
+<meta name="author" content="Mistou">
+<link rel="canonical" href="https://mistou.fr/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="Mistou">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Mistou — Tapis rafraîchissant pour chien et chat">
+<meta property="og:description" content="Une fraîcheur réelle qui dure des heures, sans eau ni électricité. 99 % végétal, sans danger même léché. 4,8/5 · 1 200+ avis.">
+<meta property="og:url" content="https://mistou.fr/">
+<meta property="og:image" content="https://mistou.fr/img/og-cover.jpg">
+<meta property="og:image:alt" content="Chien détendu sur le tapis rafraîchissant Mistou">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mistou — Tapis rafraîchissant pour chien et chat">
+<meta name="twitter:description" content="Une fraîcheur réelle qui dure des heures, sans eau ni électricité. 99 % végétal, sans danger même léché.">
+<meta name="twitter:image" content="https://mistou.fr/img/og-cover.jpg">
+
+<!-- Icônes -->
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="site.webmanifest">
+
+<!-- Perf : préconnexion aux polices -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<!-- Données structurées : Produit -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "Product",
+  "name": "Mistou — Tapis rafraîchissant pour chien et chat",
+  "description": "Tapis rafraîchissant à fraîcheur durable pour chiens et chats. Reste frais des heures sans eau, sans électricité ni congélateur. 99 % d'origine végétale, sans danger même léché.",
+  "brand": { "@type": "Brand", "name": "Mistou" },
+  "category": "Accessoires pour animaux de compagnie",
+  "audience": { "@type": "PeopleAudience", "suggestedMinAge": 0 },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.8",
+    "reviewCount": "1200",
+    "bestRating": "5"
+  },
+  "offers": {
+    "@type": "AggregateOffer",
+    "priceCurrency": "EUR",
+    "lowPrice": "39",
+    "highPrice": "79",
+    "offerCount": "3",
+    "availability": "https://schema.org/InStock"
+  }
+}
+</script>
+
+<!-- Données structurées : FAQ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Est-ce que ça rafraîchit vraiment, ou ça tiédit comme les autres ?", "acceptedAnswer": { "@type": "Answer", "text": "La fraîcheur est réelle et dure des heures, pas cinq minutes. La matière absorbe la chaleur du corps puis se régénère seule. C'est précisément ce qui sépare Mistou des tapis gel premier prix." } },
+    { "@type": "Question", "name": "Et si l'animal le lèche ou le mordille ?", "acceptedAnswer": { "@type": "Answer", "text": "Aucun souci. Le tapis est conçu pour être sans danger au contact : 99 % végétal, sans produit toxique, avec une enveloppe résistante aux dents et aux griffes." } },
+    { "@type": "Question", "name": "Comment choisir la bonne taille ?", "acceptedAnswer": { "@type": "Answer", "text": "Selon le poids : Médium pour les chats et petits chiens (jusqu'à 15 kg), Large pour les chiens moyens (15–30 kg), Grand au-delà. En cas de doute, prends la taille au-dessus." } },
+    { "@type": "Question", "name": "Et si l'animal n'accroche pas ?", "acceptedAnswer": { "@type": "Answer", "text": "Les retours sont faciles sous 30 jours via Amazon. Aucun risque de ton côté." } },
+    { "@type": "Question", "name": "Faut-il le mettre au frigo ou le brancher ?", "acceptedAnswer": { "@type": "Answer", "text": "Non, jamais. Il suffit de le dérouler. Pas d'eau, pas de prise, pas de congélateur : il se recharge seul à température ambiante." } },
+    { "@type": "Question", "name": "Comment l'entretenir ?", "acceptedAnswer": { "@type": "Answer", "text": "Un coup d'éponge humide suffit. Il ne prend pas l'humidité et ne retient pas les odeurs." } }
+  ]
+}
+</script>
+
+<link rel="stylesheet" href="tokens.css">
+<style>
+/* ============================================================
+   PAGE-SPECIFIC — mistou landing
+   ============================================================ */
+
+/* ---------- Barre d'annonce ---------- */
+.announce {
+  background: linear-gradient(90deg, var(--terra-600), var(--terra-500));
+  color: #fff; text-align: center;
+  font-size: 0.8rem; font-weight: 600; letter-spacing: 0.02em;
+  height: 38px; position: relative; overflow: hidden;
+}
+.announce-track { position: relative; height: 100%; }
+.announce-item {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 0.5em;
+  opacity: 0; transform: translateY(60%); transition: opacity .5s var(--ease), transform .5s var(--ease);
+  padding-inline: 1rem;
+}
+.announce-item.on { opacity: 1; transform: none; }
+.announce-item svg { width: 15px; height: 15px; }
+
+/* ---------- Header ---------- */
+#site-header {
+  position: sticky; top: 0; z-index: 60;
+  background: rgba(251, 245, 236, 0.86);
+  border-bottom: 1px solid transparent;
+  transition: box-shadow .25s var(--ease), background .25s var(--ease), border-color .25s var(--ease);
+}
+#site-header.scrolled { box-shadow: var(--shadow-sm); border-color: var(--ink-line); background: rgba(251, 245, 236, 0.95); }
+.header-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 66px; }
+
+.wordmark { display: inline-flex; align-items: center; gap: 0.5rem; }
+.wordmark .mark { width: 26px; height: 32px; }
+.wordmark .word {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.7rem;
+  letter-spacing: -0.02em; color: var(--ink);
+  font-variation-settings: "SOFT" 60, "opsz" 40;
+}
+.nav { display: none; gap: 1.8rem; }
+.nav a { font-size: 0.95rem; font-weight: 500; color: var(--ink-soft); transition: color .15s; }
+.nav a:hover { color: var(--terra-600); }
+.header-actions { display: flex; align-items: center; gap: 0.6rem; }
+
+#cart-btn {
+  position: relative; display: inline-flex; align-items: center; gap: 0.5rem;
+  background: var(--ink); color: var(--cream);
+  border: none; border-radius: var(--r-pill);
+  padding: 0.7rem 1.15rem; min-height: 44px; font-weight: 600; font-size: 0.92rem;
+  white-space: nowrap; line-height: 1;
+  transition: transform .18s var(--ease), background .2s;
+}
+#cart-btn:hover { transform: translateY(-1px); background: #2c2620; }
+#cart-btn .label-buy { display: none; }
+
+/* ---------- Hero ---------- */
+.hero { position: relative; padding-block: clamp(2rem, 5vw, 3.5rem) clamp(3rem, 7vw, 5rem); }
+.hero-grid { display: grid; gap: clamp(2rem, 5vw, 3.5rem); align-items: center; }
+.hero-copy .eyebrow { margin-bottom: 1rem; display: inline-flex; align-items: center; gap: 0.5em; }
+.hero h1 { font-size: var(--t-h1); font-weight: 500; margin-bottom: 1.25rem; }
+.hero h1 em { font-style: normal; }
+.hero .lead { max-width: 30ch; margin-bottom: 1.9rem; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 0.85rem; align-items: center; }
+.hero-trust { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.3rem; margin-top: 1.6rem; font-size: 0.9rem; color: var(--ink-soft); }
+.hero-trust .dotsep { display: inline-flex; align-items: center; gap: 0.55rem; }
+.hero-trust b { color: var(--ink); font-weight: 700; }
+
+.hero-media { position: relative; }
+.hero-media .photo-main { width: 100%; aspect-ratio: 4 / 4.4; }
+.hero-badge { position: absolute; left: -8px; bottom: 18px; z-index: 3; background: var(--paper); border-radius: var(--r-md); box-shadow: var(--shadow-lg); padding: 0.9rem 1.1rem; display: flex; align-items: center; gap: 0.75rem; max-width: 270px; }
+.hero-badge .ico { flex: 0 0 auto; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--fresh-100); color: var(--fresh-700); }
+.hero-badge .ico svg { width: 20px; height: 20px; }
+.hero-badge .t { font-size: 0.8rem; line-height: 1.3; }
+.hero-badge .t b { display: block; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+.hero-badge .t .sub { display: block; color: var(--ink-soft); }
+.hero-float-paw { position: absolute; top: -14px; right: 12px; color: var(--terra-300); opacity: .8; transform: rotate(-8deg); }
+
+@media (min-width: 880px) {
+  .nav { display: flex; }
+  #cart-btn .label-buy { display: inline; }
+  .hero-grid { grid-template-columns: 1.05fr 1fr; }
+  .hero-media .photo-main { aspect-ratio: 4 / 4.7; }
+}
+
+/* ---------- Section générique ---------- */
+.section-head { max-width: 52ch; margin-inline: auto; text-align: center; margin-bottom: clamp(2rem, 5vw, 3.2rem); }
+.section-head .eyebrow { margin-bottom: 0.9rem; }
+.section-head h2 { margin-bottom: 0.9rem; }
+
+/* ---------- Empathie / problème ---------- */
+.empathy { background: var(--cream-deep); }
+.empathy-grid { display: grid; gap: clamp(2rem, 5vw, 3.5rem); align-items: center; }
+.empathy-media { aspect-ratio: 5 / 4; }
+.empathy-copy h2 { margin-bottom: 1.1rem; }
+.empathy-list { display: grid; gap: 0.7rem; margin-top: 1.6rem; }
+.empathy-list li { display: flex; gap: 0.7rem; align-items: flex-start; list-style: none; color: var(--ink-soft); }
+.empathy-list svg { flex: 0 0 auto; margin-top: 3px; color: var(--terra-500); width: 18px; height: 18px; }
+@media (min-width: 820px) { .empathy-grid { grid-template-columns: 1fr 1.1fr; } }
+
+/* ---------- Soulagement ---------- */
+.relief { position: relative; overflow: hidden; }
+.relief-media { aspect-ratio: 16 / 10; width: 100%; }
+.relief-copy { max-width: 40ch; margin: clamp(2rem,5vw,3rem) auto 0; text-align: center; }
+.relief-copy h2 { margin-bottom: 1rem; }
+.relief-copy .big-q { font-family: var(--font-display); font-style: italic; font-size: clamp(1.4rem, 1rem + 2.4vw, 2.3rem); color: var(--terra-700); line-height: 1.25; font-weight: 400; }
+
+/* ---------- Comment ça marche ---------- */
+.steps { display: grid; gap: 1.2rem; }
+.step { display: flex; gap: 1.1rem; align-items: flex-start; padding: 1.5rem; }
+.step .num { flex: 0 0 auto; width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: var(--cream-warm); color: var(--terra-600); }
+.step .num svg { width: 26px; height: 26px; }
+.step h3 { margin-bottom: 0.3rem; }
+.step p { color: var(--ink-soft); font-size: 0.97rem; }
+@media (min-width: 760px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1040px) { .steps { grid-template-columns: repeat(4, 1fr); gap: 1rem; } .step { flex-direction: column; padding: 1.6rem 1.3rem; } }
+
+/* ---------- Comparatif ---------- */
+.compare { background: var(--sage-100); }
+.compare-wrap { max-width: 760px; margin-inline: auto; }
+.compare-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 0; border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow-md); background: var(--paper); }
+.compare-grid > div { padding: 1rem 0.85rem; border-bottom: 1px solid var(--ink-line); display: flex; align-items: center; }
+.compare-grid .ch { font-weight: 700; font-family: var(--font-display); font-size: 1.02rem; align-items: flex-end; padding-bottom: 1.1rem; }
+.compare-grid .ch.mistou { background: var(--terra-600); color: #fff; justify-content: center; text-align: center; border-radius: 0; }
+.compare-grid .ch.gel { color: var(--ink-faint); justify-content: center; }
+.col-mistou { background: var(--terra-50); justify-content: center; text-align: center; font-weight: 600; }
+.col-gel { color: var(--ink-faint); justify-content: center; text-align: center; }
+.compare-grid .rowlabel { font-size: 0.95rem; color: var(--ink-soft); }
+.compare-grid > div:nth-last-child(-n+3) { border-bottom: none; }
+.compare-grid .yes { color: var(--terra-700); }
+.tick { width: 20px; height: 20px; }
+
+/* ---------- Sécurité ---------- */
+.safety-grid { display: grid; gap: clamp(2rem,5vw,3rem); align-items: center; }
+.safety-points { display: grid; gap: 1rem; }
+.safety-point { display: flex; gap: 0.9rem; align-items: flex-start; }
+.safety-point .ico { flex: 0 0 auto; width: 44px; height: 44px; border-radius: var(--r-sm); display: grid; place-items: center; background: var(--sage-100); color: var(--sage-700); }
+.safety-point .ico svg { width: 22px; height: 22px; }
+.safety-point h3 { font-size: 1.08rem; font-weight: 600; margin-bottom: 0.2rem; }
+.safety-point p { color: var(--ink-soft); font-size: 0.95rem; }
+.vet-quote { margin-top: 1.8rem; padding: 1.5rem 1.6rem; border-left: 3px solid var(--sage-300); }
+.vet-quote p { font-family: var(--font-display); font-style: italic; font-size: 1.12rem; color: var(--ink); line-height: 1.5; }
+.vet-quote .who { margin-top: 0.7rem; font-style: normal; font-family: var(--font-body); font-size: 0.88rem; color: var(--ink-soft); font-weight: 600; }
+.safety-media { aspect-ratio: 4 / 4.3; }
+@media (min-width: 860px) { .safety-grid { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- Avis / UGC ---------- */
+.reviews { background: var(--cream-deep); }
+.reviews-top { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 2.6rem; align-items: center; margin-bottom: 2.6rem; }
+.review-stat { text-align: center; }
+.review-stat .n { font-family: var(--font-display); font-size: 2.1rem; font-weight: 600; color: var(--ink); line-height: 1; }
+.review-stat .l { font-size: 0.82rem; color: var(--ink-soft); margin-top: 0.35rem; }
+.reviews-grid { display: grid; gap: 1.2rem; }
+.review-card { padding: 1.3rem; display: flex; flex-direction: column; gap: 0.85rem; }
+.review-photo { width: 100%; aspect-ratio: 1 / 1; }
+.review-card .stars { font-size: 0.9rem; }
+.review-card p { font-size: 0.98rem; color: var(--ink); }
+.review-author { display: flex; align-items: center; gap: 0.6rem; font-size: 0.86rem; }
+.review-author .av { width: 34px; height: 34px; border-radius: 50%; }
+.review-author b { color: var(--ink); }
+.review-author span { color: var(--ink-faint); }
+.verified { display: inline-flex; align-items: center; gap: 0.3em; color: var(--sage-700); font-size: 0.78rem; font-weight: 600; margin-left: auto; }
+@media (min-width: 760px) { .reviews-grid { grid-template-columns: repeat(3, 1fr); } }
+
+/* ---------- Tailles & achat ---------- */
+.buy-grid { display: grid; gap: clamp(2rem, 5vw, 3rem); align-items: start; }
+.buy-media { position: sticky; top: 90px; }
+.buy-media .ph { width: 100%; aspect-ratio: 4 / 4.6; }
+.buy-panel { }
+.buy-panel .pp-rating { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; color: var(--ink-soft); margin-bottom: 0.7rem; }
+.buy-panel h2 { font-size: clamp(1.7rem, 1.2rem + 2vw, 2.4rem); margin-bottom: 0.5rem; }
+.buy-panel .pp-lead { color: var(--ink-soft); margin-bottom: 1.6rem; }
+
+.field-label-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.7rem; }
+.field-label-row .lbl { font-weight: 700; font-size: 0.95rem; }
+.field-label-row .help { font-size: 0.82rem; color: var(--terra-600); font-weight: 600; }
+
+.size-cards { display: grid; gap: 0.7rem; margin-bottom: 1.8rem; }
+.size-card {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.9rem;
+  text-align: left; padding: 0.95rem 1.1rem; background: var(--paper);
+  border: 1.5px solid var(--ink-line-2); border-radius: var(--r-md);
+  transition: border-color .15s, box-shadow .15s, background .15s; position: relative;
+}
+.size-card:hover { border-color: var(--terra-300); }
+.size-card.selected { border-color: var(--terra-600); background: var(--terra-50); box-shadow: 0 0 0 3px var(--terra-50); }
+.size-card .badge-size { width: 46px; height: 46px; border-radius: var(--r-sm); display: grid; place-items: center; background: var(--cream-warm); color: var(--terra-700); font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; }
+.size-card.selected .badge-size { background: var(--terra-600); color: #fff; }
+.size-card .s-name { font-weight: 700; font-size: 1rem; }
+.size-card .s-meta { font-size: 0.84rem; color: var(--ink-soft); }
+.size-card .s-dim { font-size: 0.82rem; color: var(--ink-faint); text-align: right; font-variant-numeric: tabular-nums; }
+.size-card .s-check { position: absolute; top: 0.7rem; right: 0.8rem; opacity: 0; color: var(--terra-600); transition: opacity .15s; }
+.size-card.selected .s-check { opacity: 1; }
+
+.format-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; margin-bottom: 1.8rem; }
+.format-card {
+  text-align: left; padding: 0.95rem 1.05rem; background: var(--paper);
+  border: 1.5px solid var(--ink-line-2); border-radius: var(--r-md); position: relative;
+  transition: border-color .15s, background .15s, box-shadow .15s;
+}
+.format-card:hover { border-color: var(--sage-300); }
+.format-card.selected { border-color: var(--terra-600); background: var(--terra-50); box-shadow: 0 0 0 3px var(--terra-50); }
+.format-card .f-name { font-weight: 700; font-size: 0.98rem; }
+.format-card .f-sub { font-size: 0.82rem; color: var(--ink-soft); margin-top: 0.15rem; }
+.format-save { position: absolute; top: -10px; right: 10px; background: var(--sage-500); color: #fff; font-size: 0.72rem; font-weight: 700; padding: 0.2em 0.6em; border-radius: var(--r-pill); }
+
+.buy-price-row { display: flex; align-items: baseline; gap: 0.7rem; margin-bottom: 0.4rem; }
+.buy-price-row #buy-price { font-family: var(--font-display); font-size: 2.4rem; font-weight: 600; color: var(--ink); }
+.buy-price-row .strike { color: var(--ink-faint); text-decoration: line-through; font-size: 1.1rem; }
+#buy-sub { font-size: 0.88rem; color: var(--ink-soft); margin-bottom: 1.3rem; }
+
+.buy-reassure { display: grid; gap: 0.55rem; margin-top: 1.4rem; }
+.buy-reassure li { list-style: none; display: flex; gap: 0.6rem; align-items: center; font-size: 0.9rem; color: var(--ink-soft); }
+.buy-reassure svg { color: var(--sage-700); flex: 0 0 auto; width: 17px; height: 17px; }
+.pay-icons { display: flex; gap: 0.4rem; align-items: center; margin-top: 1.1rem; flex-wrap: wrap; }
+.pay-chip { font-size: 0.72rem; font-weight: 700; color: var(--ink-soft); background: var(--cream-warm); border-radius: 6px; padding: 0.3em 0.6em; letter-spacing: 0.02em; }
+@media (min-width: 900px) { .buy-grid { grid-template-columns: 0.9fr 1.1fr; } }
+
+/* ---------- FAQ ---------- */
+.faq { max-width: 760px; margin-inline: auto; }
+.faq-item { border-bottom: 1px solid var(--ink-line); }
+.faq-q {
+  width: 100%; text-align: left; background: none; border: none;
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: 1.35rem 0.25rem; font-family: var(--font-display); font-weight: 500; font-size: 1.15rem; color: var(--ink);
+}
+.faq-q .pm { flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--cream-warm); color: var(--terra-600); transition: transform .25s var(--ease), background .2s; font-size: 1.1rem; line-height: 1; }
+.faq-item.open .faq-q .pm { transform: rotate(45deg); background: var(--terra-600); color: #fff; }
+.faq-a { overflow: hidden; max-height: 0; transition: max-height .3s var(--ease); }
+.faq-item.open .faq-a { max-height: 320px; }
+.faq-a p { padding: 0 0.25rem 1.4rem; color: var(--ink-soft); font-size: 0.98rem; }
+
+/* ---------- CTA final ---------- */
+.final { background: linear-gradient(165deg, var(--terra-300), var(--terra-600)); color: #fff; text-align: center; position: relative; overflow: hidden; }
+.final h2 { color: #fff; font-size: var(--t-h1); margin-bottom: 1rem; }
+.final p { color: rgba(255,255,255,0.92); max-width: 36ch; margin: 0 auto 2rem; font-size: var(--t-lg); }
+.final .btn-primary { background: var(--paper); color: var(--terra-700); box-shadow: 0 14px 30px -10px rgba(60,30,15,0.4); }
+.final .btn-primary:hover { background: #fff; }
+.final .final-trust { margin-top: 1.6rem; font-size: 0.88rem; color: rgba(255,255,255,0.9); }
+.final-paw { position: absolute; opacity: 0.13; color: #fff; }
+
+/* ---------- Footer ---------- */
+.footer { background: var(--ink); color: var(--cream); padding-block: clamp(3rem, 6vw, 4.5rem) 2rem; }
+.footer-top { display: grid; gap: 2rem; margin-bottom: 2.5rem; }
+.footer .wordmark .word { color: var(--cream); }
+.footer p { color: rgba(251,245,236,0.6); font-size: 0.92rem; max-width: 32ch; margin-top: 0.9rem; }
+.footer-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 2rem; }
+.footer-col h4 { font-family: var(--font-body); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(251,245,236,0.5); margin-bottom: 0.9rem; font-weight: 700; }
+.footer-col a { display: block; color: rgba(251,245,236,0.82); font-size: 0.92rem; padding: 0.25rem 0; transition: color .15s; }
+.footer-col a:hover { color: var(--terra-300); }
+.footer-bottom { border-top: 1px solid rgba(251,245,236,0.12); padding-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; justify-content: space-between; font-size: 0.82rem; color: rgba(251,245,236,0.5); }
+@media (min-width: 760px) { .footer-top { grid-template-columns: 1.3fr 2fr; } .footer-cols { grid-template-columns: repeat(3, 1fr); } }
+
+/* ---------- Sticky mobile buy bar ---------- */
+.mobile-buybar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 55;
+  background: rgba(251,245,236,0.96); border-top: 1px solid var(--ink-line);
+  padding: 0.7rem clamp(1rem,4vw,1.5rem) calc(0.7rem + env(safe-area-inset-bottom));
+  display: flex; align-items: center; gap: 0.9rem;
+  transform: translateY(120%); transition: transform .3s var(--ease);
+  box-shadow: 0 -10px 30px -15px rgba(60,35,15,0.3);
+}
+.mobile-buybar.show { transform: none; }
+.mobile-buybar .mb-price { font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; white-space: nowrap; }
+.mobile-buybar .mb-sub { font-size: 0.74rem; color: var(--ink-soft); }
+.mobile-buybar .btn { flex: 1; }
+@media (min-width: 900px) { .mobile-buybar { display: none; } }
+</style>
+</head>
+<body>
+
+<!-- ============ Barre d'annonce ============ -->
+<div class="announce" role="region" aria-label="Informations">
+  <div class="announce-track">
+    <div class="announce-item on">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="14" height="11" rx="1.5"/><path d="M15 9h4l3 3v5h-7"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+      Livraison Prime · vendu et expédié par Amazon
+    </div>
+    <div class="announce-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+      Retours faciles sous 30 jours via Amazon
+    </div>
+    <div class="announce-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 21.2l1.4-6.8L2.2 9.8l6.9-.7L12 2Z"/></svg>
+      4,8/5 sur Amazon · plus de 1 200 évaluations
+    </div>
+  </div>
+</div>
+
+<!-- ============ Header ============ -->
+<header id="site-header">
+  <div class="wrap header-row">
+    <a class="wordmark" href="#" aria-label="mistou — accueil">
+      <svg class="mark" viewBox="0 0 26 32" aria-hidden="true">
+        <defs><linearGradient id="dropg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#E89B6C"/><stop offset="0.55" stop-color="#D9794B"/><stop offset="1" stop-color="#6FAEBC"/>
+        </linearGradient></defs>
+        <path d="M13 1.5C13 1.5 3 13 3 20.5a10 10 0 0 0 20 0C23 13 13 1.5 13 1.5Z" fill="url(#dropg)"/>
+        <ellipse cx="9.6" cy="17.5" rx="2.3" ry="3" fill="rgba(255,255,255,0.45)"/>
+      </svg>
+      <span class="word">mistou</span>
+    </a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="#probleme">Le problème</a>
+      <a href="#comment">Comment ça marche</a>
+      <a href="#avis">Avis</a>
+      <a href="#tailles">Tailles & prix</a>
+    </nav>
+    <div class="header-actions">
+      <a href="#" data-amazon-store target="_blank" rel="noopener" id="cart-btn">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <span class="label-buy">Acheter sur Amazon</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ Hero ============ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy reveal" data-hand>
+      <span class="eyebrow">Tapis rafraîchissant · chiens & chats</span>
+      <h1>Enfin un coin frais<br>rien que <span class="hand-underline">pour ton animal<svg viewBox="0 0 200 12" preserveAspectRatio="none"><path d="M3 8C40 3 80 3 120 6s60 2 77 -1"/></svg></span>.</h1>
+      <p class="lead">Quand il fait chaud, ton animal ne fait pas semblant. mistou offre une fraîcheur réelle qui dure des heures — sans eau, sans prise, sans congélateur.</p>
+      <div class="hero-cta">
+        <a href="#tailles" class="btn btn-primary btn-lg">Choisir sa taille</a>
+        <a href="#" class="btn btn-secondary" data-amazon-store target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+          Acheter sur Amazon
+        </a>
+      </div>
+      <div class="hero-trust">
+        <span class="dotsep"><span class="stars" aria-label="4,8 sur 5">★★★★★</span> <b>4,8</b>/5 sur Amazon · 1 200+ évaluations</span>
+        <span class="dotsep">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--sage-700)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+          Livraison Prime
+        </span>
+      </div>
+    </div>
+    <div class="hero-media reveal">
+      <svg class="hero-float-paw" width="44" height="44" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="7" cy="9" rx="2" ry="2.6"/><ellipse cx="12" cy="7.3" rx="2" ry="2.8"/><ellipse cx="17" cy="9" rx="2" ry="2.6"/><path d="M12 11c-3 0-5.5 2.2-5.5 4.6C6.5 17.8 9 19 12 19s5.5-1.2 5.5-3.4C17.5 13.2 15 11 12 11Z"/></svg>
+      <div class="ph photo-main" style="border-radius:30px" role="img" aria-label="HERO · chien ou chat vautré sur le flanc, détendu, yeux mi-clos, sur le tapis — lumière chaude d'intérieur, cadrage large 4:5"><span class="ph-cap">HERO · chien ou chat vautré sur le flanc, détendu, yeux mi-clos, sur le tapis — lumière chaude d'intérieur, cadrage large 4:5</span></div>
+      <div class="hero-badge">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 8s2 2 7 2 7-2 7-2M5 16s2-2 7-2 7 2 7 2"/></svg></span>
+        <span class="t"><b>Frais pendant des heures</b><span class="sub">fraîcheur réelle, mesurée — pas 5 min</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Empathie / le problème ============ -->
+<section class="section empathy" id="probleme">
+  <div class="wrap empathy-grid">
+    <div class="empathy-media reveal">
+      <div class="ph" style="width:100%;height:100%;border-radius:26px" role="img" aria-label="PROBLÈME · chien qui halète, couché sur le carrelage frais, l'air accablé par la chaleur — lumière d'après-midi, intérieur de vraie vie"><span class="ph-cap">PROBLÈME · chien qui halète, couché sur le carrelage frais, l'air accablé par la chaleur — lumière d'après-midi, intérieur de vraie vie</span></div>
+    </div>
+    <div class="empathy-copy reveal">
+      <span class="eyebrow sage">Tu reconnais ça ?</span>
+      <h2>Ton animal a trop chaud, et ne peut pas te le dire.</h2>
+      <p class="lead">Halètement, changements de place à répétition, ventre collé au carrelage de la cuisine. Quand il fait chaud, ton chien — ou ton chat — ne fait pas semblant.</p>
+      <ul class="empathy-list">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Z"/></svg> À la recherche du sol le plus frais, encore et encore.</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="9"/></svg> Sommeil agité, halètement la nuit.</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg> Et toi, tu t'inquiètes sans savoir quoi faire.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Soulagement ============ -->
+<section class="section relief">
+  <div class="wrap">
+    <div class="relief-media reveal fresh-halo">
+      <div class="ph" style="width:100%;height:100%;border-radius:30px" role="img" aria-label="SOULAGEMENT · le même animal complètement détendu, ventre à l'air, patte molle, sur SON tapis mistou — bonheur visible, lumière douce, cadrage large 16:10"><span class="ph-cap">SOULAGEMENT · le même animal complètement détendu, ventre à l'air, patte molle, sur SON tapis mistou — bonheur visible, lumière douce, cadrage large 16:10</span></div>
+    </div>
+    <div class="relief-copy reveal">
+      <span class="eyebrow fresh">Le soulagement</span>
+      <p class="big-q">« Posé dessus en deux minutes… et plus moyen de l'en déloger. »</p>
+      <p class="lead" style="margin-top:1.1rem">Un endroit frais rien que pour ton animal. Détente, respiration, meilleur sommeil. Et toi, tu respires aussi.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Comment ça marche ============ -->
+<section class="section" id="comment" style="background:var(--cream-deep)">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Zéro contrainte</span>
+      <h2>Tu le déroules. C'est tout.</h2>
+      <p class="lead">Pas d'eau, pas de prise, pas de congélateur. La fraîcheur fait le reste.</p>
+    </div>
+    <div class="steps">
+      <div class="step card reveal">
+        <span class="num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16v10H4z"/><path d="M4 7c0-1.5 1-2.5 2.5-2.5"/><path d="M20 17c0 1.5-1 2.5-2.5 2.5"/></svg></span>
+        <div><h3>Déroule-le</h3><p>Au sol, dans le panier, sur le canapé ou dans le coffre. Il est prêt tout de suite.</p></div>
+      </div>
+      <div class="step card reveal">
+        <span class="num"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="7" cy="9" rx="2" ry="2.6"/><ellipse cx="12" cy="7.3" rx="2" ry="2.8"/><ellipse cx="17" cy="9" rx="2" ry="2.6"/><path d="M12 11c-3 0-5.5 2.2-5.5 4.6C6.5 17.8 9 19 12 19s5.5-1.2 5.5-3.4C17.5 13.2 15 11 12 11Z"/></svg></span>
+        <div><h3>L'animal s'installe</h3><p>Le simple contact suffit : la matière absorbe la chaleur du corps et renvoie du frais.</p></div>
+      </div>
+      <div class="step card reveal">
+        <span class="num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0-6 6c0 4 6 9 6 9s6-5 6-9a6 6 0 0 0-6-6Z"/><circle cx="12" cy="9" r="1.6"/></svg></span>
+        <div><h3>Frais pendant des heures</h3><p>Une fraîcheur réelle et mesurée — pas le tiède d'un gel qui lâche en 20 minutes.</p></div>
+      </div>
+      <div class="step card reveal">
+        <span class="num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v3.7h-3.7M6 21v-3.7h3.7"/></svg></span>
+        <div><h3>Il se recharge seul</h3><p>Quelques minutes sans rien dessus et c'est reparti pour un tour. Rien à brancher.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Comparatif ============ -->
+<section class="section compare">
+  <div class="wrap compare-wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow sage">La différence</span>
+      <h2>Pas un énième tapis gel.</h2>
+      <p class="lead">Tu as peut-être déjà été déçu par un tapis premier prix : tiède, une odeur, la peur du toxique. mistou, c'est l'inverse.</p>
+    </div>
+    <div class="compare-grid reveal">
+      <div class="ch"></div>
+      <div class="ch mistou">mistou</div>
+      <div class="ch gel">Tapis gel<br>premier prix</div>
+
+      <div class="rowlabel">Fraîcheur qui dure</div>
+      <div class="col-mistou yes">Des heures</div>
+      <div class="col-gel">~ 20 min</div>
+
+      <div class="rowlabel">Sans danger, même léché</div>
+      <div class="col-mistou yes"><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-11"/></svg></div>
+      <div class="col-gel">Gel chimique</div>
+
+      <div class="rowlabel">Recharge</div>
+      <div class="col-mistou yes">Toute seule</div>
+      <div class="col-gel">Au congélateur</div>
+
+      <div class="rowlabel">Au toucher</div>
+      <div class="col-mistou yes">Sec & doux</div>
+      <div class="col-gel">Plastique mou</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Sécurité & matériaux ============ -->
+<section class="section">
+  <div class="wrap safety-grid">
+    <div class="reveal">
+      <span class="eyebrow sage">Sécurité & matériaux</span>
+      <h2 style="margin:0.7rem 0 0.4rem">Même mordillé,<br>aucun souci.</h2>
+      <p class="lead" style="margin-bottom:1.8rem">C'est la première question d'un maître. Voici la vraie réponse.</p>
+      <div class="safety-points">
+        <div class="safety-point">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c4 1 6 1 7 1 0 9-3 14-7 17C8 18 5 13 5 4c1 0 3 0 7-1Z"/><path d="M9.5 11.5l1.8 1.8 3.5-4"/></svg></span>
+          <div><h3>99 % végétal, sans produit toxique</h3><p>Pensé pour être inoffensif au contact comme à la mordillette. Pas de gel chimique.</p></div>
+        </div>
+        <div class="safety-point">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg></span>
+          <div><h3>Résistant aux griffes & aux dents</h3><p>Une enveloppe robuste, conçue pour durer même avec les plus joueurs.</p></div>
+        </div>
+        <div class="safety-point">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M7 7V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2M6 7l1 13h10l1-13"/><path d="M10 11v5M14 11v5"/></svg></span>
+          <div><h3>Entretien minimal</h3><p>Un coup d'éponge et c'est propre. Il ne prend pas l'humidité, ne garde pas les odeurs.</p></div>
+        </div>
+      </div>
+      <div class="vet-quote card-sage" style="border-radius:var(--r-md)">
+        <p>« Offrir une surface fraîche et sûre aide vraiment l'animal à réguler sa température les jours de canicule. »</p>
+        <span class="who">Dre Camille R. — vétérinaire</span>
+      </div>
+    </div>
+    <div class="safety-media reveal">
+      <div class="ph" style="width:100%;height:100%;border-radius:28px" role="img" aria-label="SÉCURITÉ · gros plan tendre — une main dans le pelage, ou la truffe / les coussinets posés sur le tapis. Contentement, intimité, lumière chaude"><span class="ph-cap">SÉCURITÉ · gros plan tendre — une main dans le pelage, ou la truffe / les coussinets posés sur le tapis. Contentement, intimité, lumière chaude</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Avis & UGC ============ -->
+<section class="section reviews" id="avis">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Ils l'ont adopté</span>
+      <h2>Déjà 12 000 foyers plus frais.</h2>
+    </div>
+    <div class="reviews-top reveal">
+      <div class="review-stat"><div class="n">4,8/5</div><div class="stars" style="justify-content:center">★★★★★</div><div class="l">1 200+ avis vérifiés</div></div>
+      <div class="review-stat"><div class="n">12 000</div><div class="l">foyers conquis</div></div>
+      <div class="review-stat"><div class="n">94 %</div><div class="l">le réutilisent chaque été</div></div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card card reveal">
+        <div class="ph review-photo" style="border-radius:18px" role="img" aria-label="UGC client · chien allongé sur le tapis (photo de vraie vie, prise au tél.)"><span class="ph-cap">UGC client · chien allongé sur le tapis (photo de vraie vie, prise au tél.)</span></div>
+        <div class="stars">★★★★★</div>
+        <p>« Nala se met dessus dès qu'il fait chaud. Elle dort enfin la nuit, et nous aussi. »</p>
+        <div class="review-author">
+          <div class="ph av" style="border-radius:50%" role="img" aria-label="photo"></div>
+          <span><b>Marine L.</b><br>Nala, golden de 4 ans</span>
+          <span class="verified"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-11"/></svg>Vérifié</span>
+        </div>
+      </div>
+      <div class="review-card card reveal">
+        <div class="ph review-photo" style="border-radius:18px" role="img" aria-label="UGC client · chat en croissant sur le tapis, yeux mi-clos"><span class="ph-cap">UGC client · chat en croissant sur le tapis, yeux mi-clos</span></div>
+        <div class="stars">★★★★★</div>
+        <p>« J'avais acheté un tapis gel l'an dernier : tiède en 20 min. Là, rien à voir, ça reste frais. »</p>
+        <div class="review-author">
+          <div class="ph av" style="border-radius:50%" role="img" aria-label="photo"></div>
+          <span><b>Thomas B.</b><br>Pacha, chat européen</span>
+          <span class="verified"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-11"/></svg>Vérifié</span>
+        </div>
+      </div>
+      <div class="review-card card reveal">
+        <div class="ph review-photo" style="border-radius:18px" role="img" aria-label="UGC client · chien dans le coffre de la voiture sur le tapis, en voyage"><span class="ph-cap">UGC client · chien dans le coffre de la voiture sur le tapis, en voyage</span></div>
+        <div class="stars">★★★★★</div>
+        <p>« On en a pris deux : un à la maison, un dans le coffre pour les trajets. Game changer en été. »</p>
+        <div class="review-author">
+          <div class="ph av" style="border-radius:50%" role="img" aria-label="photo"></div>
+          <span><b>Sophie & Karim</b><br>Joon, berger australien</span>
+          <span class="verified"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-11"/></svg>Vérifié</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Tailles & achat ============ -->
+<section class="section" id="tailles">
+  <div class="wrap buy-grid">
+    <div class="buy-media reveal">
+      <div class="ph" style="border-radius:30px" role="img" aria-label="PRODUIT en situation · le tapis déroulé dans un intérieur chaleureux, l'animal posé dessus. Montre la matière et l'échelle"><span class="ph-cap">PRODUIT en situation · le tapis déroulé dans un intérieur chaleureux, l'animal posé dessus. Montre la matière et l'échelle</span></div>
+    </div>
+    <div class="buy-panel reveal">
+      <div class="pp-rating"><span class="stars">★★★★★</span> 4,8/5 sur Amazon · 1 200+ évaluations</div>
+      <h2>Le tapis mistou</h2>
+      <p class="pp-lead">Choisis sa taille selon son gabarit. En cas de doute, prends la taille au-dessus — un animal aime avoir de la place.</p>
+
+      <div class="field-label-row">
+        <span class="lbl">1. Sa taille</span>
+        <span class="help">Selon son poids</span>
+      </div>
+      <div class="size-cards" role="group" aria-label="Choisir la taille">
+        <button class="size-card" data-size="M" aria-pressed="false">
+          <span class="badge-size">M</span>
+          <span><span class="s-name">Médium</span><br><span class="s-meta">Chats & petits chiens · jusqu'à 15 kg</span></span>
+          <span class="s-dim">50 × 40 cm<br>39 €</span>
+          <span class="s-check"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-11"/></svg></span>
+        </button>
+        <button class="size-card" data-size="L" aria-pressed="false">
+          <span class="badge-size">L</span>
+          <span><span class="s-name">Large</span><br><span class="s-meta">Chiens moyens · 15 – 30 kg</span></span>
+          <span class="s-dim">65 × 50 cm<br>59 €</span>
+          <span class="s-check"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-11"/></svg></span>
+        </button>
+        <button class="size-card" data-size="XL" aria-pressed="false">
+          <span class="badge-size">XL</span>
+          <span><span class="s-name">Grand</span><br><span class="s-meta">Grands chiens · plus de 30 kg</span></span>
+          <span class="s-dim">90 × 60 cm<br>79 €</span>
+          <span class="s-check"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-11"/></svg></span>
+        </button>
+      </div>
+
+      <div class="field-label-row">
+        <span class="lbl">2. Le format</span>
+        <span class="help">Le pack monte l'été</span>
+      </div>
+      <div class="format-cards" role="group" aria-label="Choisir le format">
+        <button class="format-card" data-format="single" aria-pressed="false">
+          <span class="f-name">1 tapis</span>
+          <span class="f-sub">L'essentiel</span>
+        </button>
+        <button class="format-card" data-format="duo" aria-pressed="false">
+          <span class="format-save">− 0 €</span>
+          <span class="f-name">Pack de 2</span>
+          <span class="f-sub">Un en bas, un à l'étage</span>
+        </button>
+      </div>
+
+      <div class="buy-price-row">
+        <span id="buy-price">59 €</span>
+      </div>
+      <p id="buy-sub">Tapis Large · 65 × 50 cm · Chiens moyens</p>
+
+      <a class="btn btn-primary btn-lg btn-block" data-amazon-buy href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <span id="buy-amazon-label">Voir le Large sur Amazon</span>
+      </a>
+      <p style="text-align:center;font-size:0.82rem;color:var(--ink-faint);margin-top:0.7rem">Tu finalises sur Amazon — paiement, livraison et retours gérés par Amazon.</p>
+
+      <ul class="buy-reassure">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-11"/></svg> Livraison Prime rapide — vendu et expédié par Amazon</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-11"/></svg> Retours gratuits sous 30 jours via ton compte Amazon</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-11"/></svg> Paiement 100 % sécurisé par Amazon</li>
+      </ul>
+      <div class="pay-icons">
+        <span class="pay-chip">Prime</span><span class="pay-chip">Paiement Amazon</span><span class="pay-chip">Retours faciles</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section" style="background:var(--cream-deep)">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Les vraies questions</span>
+      <h2>Tout ce qu'un maître se demande.</h2>
+    </div>
+    <div class="faq reveal">
+      <div class="faq-item open">
+        <button class="faq-q" aria-expanded="true">Est-ce que ça rafraîchit vraiment, ou ça tiédit comme les autres ?<span class="pm">+</span></button>
+        <div class="faq-a"><p>La fraîcheur est réelle et mesurée, et elle tient des heures — pas cinq minutes. La matière absorbe la chaleur du corps puis se régénère seule dès que l'animal se lève. C'est précisément ce qui la sépare des tapis gel premier prix.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">Et si l'animal le lèche ou le mordille ?<span class="pm">+</span></button>
+        <div class="faq-a"><p>Aucun souci. Le tapis est conçu pour être sans danger au contact : 99 % végétal, sans produit toxique, avec une enveloppe résistante aux dents et aux griffes. C'est la réassurance n°1 qu'on a voulu garantir.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">Comment je choisis la bonne taille ?<span class="pm">+</span></button>
+        <div class="faq-a"><p>Selon son poids : Médium pour les chats et petits chiens (jusqu'à 15 kg), Large pour les chiens moyens (15–30 kg), Grand au-delà. En cas de doute, prends la taille au-dessus : un animal aime avoir de la place pour s'étaler.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">Et si l'animal n'accroche pas ?<span class="pm">+</span></button>
+        <div class="faq-a"><p>Tu as 30 jours pour que ton animal l'adopte. Sinon, les retours sont faciles et gratuits sous 30 jours via Amazon. Aucun risque de ton côté.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">Faut-il le mettre au frigo ou le brancher ?<span class="pm">+</span></button>
+        <div class="faq-a"><p>Non, jamais. Tu le déroules, c'est tout. Pas d'eau, pas de prise, pas de congélateur. Il se recharge tout seul à température ambiante.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">Comment je l'entretiens ?<span class="pm">+</span></button>
+        <div class="faq-a"><p>Un coup d'éponge humide suffit. Il ne prend pas l'humidité et ne retient pas les odeurs. On le replie simplement quand l'été est passé.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA final ============ -->
+<section class="section final">
+  <svg class="final-paw" style="top:-20px;left:-10px;transform:rotate(20deg)" width="160" height="160" viewBox="0 0 24 24" fill="currentColor"><ellipse cx="7" cy="9" rx="2" ry="2.6"/><ellipse cx="12" cy="7.3" rx="2" ry="2.8"/><ellipse cx="17" cy="9" rx="2" ry="2.6"/><path d="M12 11c-3 0-5.5 2.2-5.5 4.6C6.5 17.8 9 19 12 19s5.5-1.2 5.5-3.4C17.5 13.2 15 11 12 11Z"/></svg>
+  <svg class="final-paw" style="bottom:-30px;right:-10px;transform:rotate(-15deg)" width="200" height="200" viewBox="0 0 24 24" fill="currentColor"><ellipse cx="7" cy="9" rx="2" ry="2.6"/><ellipse cx="12" cy="7.3" rx="2" ry="2.8"/><ellipse cx="17" cy="9" rx="2" ry="2.6"/><path d="M12 11c-3 0-5.5 2.2-5.5 4.6C6.5 17.8 9 19 12 19s5.5-1.2 5.5-3.4C17.5 13.2 15 11 12 11Z"/></svg>
+  <div class="wrap reveal" style="position:relative;z-index:1">
+    <h2>Offre à ton animal son coin frais.</h2>
+    <p>L'été arrive. Enfin l'endroit où ton animal aura envie de se poser.</p>
+    <a href="#tailles" class="btn btn-primary btn-lg">Choisir sa taille</a>
+    <div class="final-trust">Disponible sur Amazon · Livraison Prime · Retours faciles sous 30 jours</div>
+  </div>
+</section>
+
+<!-- ============ Footer ============ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a class="wordmark" href="#" aria-label="mistou">
+          <svg class="mark" viewBox="0 0 26 32" aria-hidden="true"><path d="M13 1.5C13 1.5 3 13 3 20.5a10 10 0 0 0 20 0C23 13 13 1.5 13 1.5Z" fill="url(#dropg)"/><ellipse cx="9.6" cy="17.5" rx="2.3" ry="3" fill="rgba(255,255,255,0.4)"/></svg>
+          <span class="word">mistou</span>
+        </a>
+        <p>Un coin frais rien que pour ton animal. La science est dans le produit ; à l'écran, il n'y a que de l'amour.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Le tapis</h4>
+          <a href="#comment">Comment ça marche</a>
+          <a href="#tailles">Tailles & prix</a>
+          <a href="#avis">Avis clients</a>
+          <a href="#tailles">Pack de 2</a>
+        </div>
+        <div class="footer-col">
+          <h4>Aide</h4>
+          <a href="#">Livraison & retours</a>
+          <a href="#">Satisfait ou remboursé</a>
+          <a href="#">Nous écrire</a>
+          <a href="#">Suivi de commande</a>
+        </div>
+        <div class="footer-col">
+          <h4>Mistou</h4>
+          <a href="#">Notre histoire</a>
+          <a href="#">Sécurité & matériaux</a>
+          <a href="#">CGV</a>
+          <a href="#">Mentions légales</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 mistou — Conçu avec tendresse. Disponible exclusivement sur Amazon.</span>
+      <span>Confidentialité · Cookies · CGV</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ Sticky mobile buy bar ============ -->
+<div class="mobile-buybar" id="mobile-buybar">
+  <div>
+    <div class="mb-price"><span id="mb-price">59 €</span></div>
+    <div class="mb-sub">Livraison Prime</div>
+  </div>
+  <a href="#tailles" class="btn btn-primary">Choisir sa taille</a>
+</div>
+
+<!-- ============ Panier supprimé : la vente se finalise sur Amazon ============ -->
+
+<script src="landing.js"></script>
+<script>
+/* sticky mobile buy bar : apparaît après le hero, se cache sur la zone d'achat */
+(function () {
+  const bar = document.getElementById('mobile-buybar');
+  const hero = document.querySelector('.hero');
+  const buy = document.getElementById('tailles');
+  const footer = document.querySelector('.footer');
+  function update() {
+    const past = window.scrollY > (hero.offsetHeight + 80);
+    const buyTop = buy.getBoundingClientRect().top;
+    const buyBot = buy.getBoundingClientRect().bottom;
+    const inBuy = buyTop < window.innerHeight && buyBot > 0;
+    const inFooter = footer.getBoundingClientRect().top < window.innerHeight;
+    bar.classList.toggle('show', past && !inBuy && !inFooter);
+  }
+  update();
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+})();
+</script>
+</body>
+</html>
